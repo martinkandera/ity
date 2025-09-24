@@ -1,0 +1,147 @@
+\documentclass[15pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{booktabs} 
+\usetheme{Warsaw}
+\usecolortheme{crane}
+\usepackage{verbatim}
+
+\definecolor{My_gray}{HTML}{404040}
+\setbeamertemplate{footline}[frame number]
+\DeclareGraphicsExtensions{.gif}
+
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{Přehled}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+\title[Dijkstrův algoritmus]{Dijkstrův algoritmus}
+\author{Martin Kandera \footnotesize{\\ xkande00@stud.fit.vutbr.cz}}
+\institute[VUT FIT]{Fakulta informačních technologií\\
+Vysoké učení technické v~Brně}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Dijkstrův algoritmus}
+    \begin{frame}{Definice}
+        \subsection{Definice}
+	\begin{block}{Definice}
+		\emph{Dijkstrův algoritmus}  je nejrychlejší známý algoritmus pro nalezení všech nejkratších cest ze zadaného uzlu do ostatních uzlů grafu, který neobsahuje hrany záporné délky. Algoritmus byl vymyšlen nizozemským informatikem Edsgerem Dijkstrou v roce 1959.
+        \end{block}
+    \end{frame}
+    \begin{frame}{Princip}
+        \subsection{Princip}
+        \begin{block}{Princip}
+            Na Dijkstrův algoritmus lze pohlížet jako na zobecněné prohledávání grafu do šířky, při kterém se vlna nešíří na základě počtu hran od zdroje, ale vzdálenosti od zdroje (ve smyslu váhy hran). Tato vlna proto zpracovává jen ty uzly, k nimž již byla nalezena nejkratší cesta.
+        \end{block}
+    \end{frame}
+    
+    \begin{frame}{Princip}
+            \begin{block}{Princip}
+        Dijkstrův algoritmus si uchovává všechny uzly v prioritní frontě řazené dle vzdálenosti od zdroje - v první iteraci má pouze zdroj vzdálenost 0, všechny ostatní uzly nekonečno. Algoritmus v každém svém kroku vybere z fronty uzel s nejvyšší prioritou (nejnižší vzdáleností od již zpracované části) a zařadí jej mezi zpracované uzly. Poté projde všechny jeho dosud nezpracované potomky, přidá je do fronty, nejsou-li tam již obsaženi, a ověří, zda-li nejsou blíže zdroji, než byli před zařazením právě vybraného uzlu mezi zpracované. To znamená, že pro všechny potomky ověřuje:
+        \\ \vspace{0,2cm}
+        $vzdálenost_{zpracovavay} + delkaH_{zpracovavany.potomek} < vzdalenost_{potomek}$
+        \end{block}
+    \end{frame}
+    
+    \begin{frame}{Ukázka}
+    \subsection{Ukázka}
+        \begin{figure}[h]
+            \centering
+            \includegraphics[width=0.35\textwidth]{45531.png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (1).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (2).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (3).png}
+        \end{figure}
+    \end{frame}
+
+    \begin{frame}{Ukázka}
+        \begin{figure}[h]
+            \centering
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (4).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (5).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (6).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (7).png}
+        \end{figure}
+    \end{frame}
+    \begin{frame}{Ukázka}
+        \begin{figure}[h]
+            \centering
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (8).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (9).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (10).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (11).png}
+        \end{figure}
+    \end{frame}
+        \begin{frame}{Ukázka}
+        \begin{figure}[h]
+            \centering
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (12).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (13).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (14).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (15).png}
+        \end{figure}
+    \end{frame}
+        \begin{frame}{Ukázka}
+        \begin{figure}[h]
+            \centering
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (16).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (17).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (18).png}
+            \includegraphics[width=0.35\textwidth]{output-onlinepngtools (19).png}
+        \end{figure}
+    \end{frame}
+    \begin{frame}[fragile]
+\subsection{Pseudokód}
+\tiny{
+\begin{verbatim}
+
+ /**
+ * Dijkstruv algoritmus
+ * @param d matice delek, pozice [0 1] = 2 znamena, ze z uzlu 0 vede do uzlu 1 hrana delky 2
+ * @param from uzel ze ktereho se hledaji nejkratsi cesty
+ * @return strom predchudcu (z ciloveho uzlu znaci cestu do uzlu from)
+ */
+\end{verbatim}
+\begin{verbatim}
+procedure int[] doDijkstra(d, from) {
+    //vlozi vsechny prvky do prioritni fronty (radi vzestupne dle vzdalenosti),  
+    //uzel from ma vzdalenost 0, vsechny ostatni nekonecno
+    Q = InsertAllNodesToTheQueue(d, from) 
+    CLOSED = {} //uzevrene uzly - prazdna mnozina
+    predecessors = new array[d.nodeCount] //pole predchudcu
+    
+    while !Q.isEmpty() do 
+        //vrat uzel v nejnizsi vzdalenosti a odstan jej z fronty
+        node = Q.extractMin()
+        CLOSED.add(node) //uzavri uzel
+        
+        //zkrat vzdalenosti
+        for a in Adj(node) do //pro vsechny potomky uzlu
+            if !CLOSED.contains(a) //pokud jiz nebyl potomek uzavren
+                //pokud se pridanim uzlu vzdalenost potomka  snizila                    
+                if Q[node].distance + d[node][a] < Q[a].distance 
+                    //zmen prioritu (vzdalenost) uzlu
+                    Q[a].distance = Q[node].distance + d[node][a] 
+                    //zmen predka uzlu a na node
+                    predecessors[a] = node   
+
+    return predecessors
+\end{verbatim}
+      }
+    \end{frame}
+    
+    \begin{frame}{Použité zroje}
+        \newblock \texttt{\small{https://www.algoritmy.net/article/5108/Dijkstruv-algoritmus}}
+         \texttt{\small{https://www.umat.fekt.vut.cz/~hlinena/IDM/Prednasky/grafy2.pdf}}
+    \end{frame}
+\end{document}

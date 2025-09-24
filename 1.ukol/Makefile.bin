@@ -1,0 +1,3 @@
+proj1.pdf: proj1.tex
+	pdflatex proj1.tex
+
